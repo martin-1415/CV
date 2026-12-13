@@ -1,0 +1,3 @@
+Jakou zkušenost máte s agendou, uvedenou v inzerátu?
+
+IT projekty od zadání po spuštění vedu 6+ let. K řízení jsem se dostal z role programátora: v TGW jsem vyvíjel automatizaci skladu (WMS), část pro e-commerce objednávky. V CGI jsem vedl migraci portfolia energetického holdingu do nového datového centra (cca 25 lidí, testování, cutover, rollback) a dodával SAP konzultanty a ABAP vývojáře chorvatské energetické skupině. V Trasku jsem vedl integraci firem lékárenské skupiny ze 6+ zemí na iPaaS, projekt v automotive a podílel se na AI factory.
