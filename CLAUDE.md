@@ -3,7 +3,7 @@
 This project holds Martin Fischer's CVs. Tasks read these files and produce new outputs, mostly CVs tailored to a specific role. The folders are:
 
 - `CVs/`: the master CV and earlier Word CVs written for specific roles. These are the **sources of facts and wording**.
-- `templates/`: **layout templates** that define how every new CV looks: a one-slide PowerPoint CV (`.pptx`) and an A4 Word CV (`.docx`). They carry the Trask logo and colours. A CV for another company keeps the layout and changes only the logo and colours (see "CVs for another company").
+- `templates/`: **layout templates** that define how every new CV looks: a one-slide PowerPoint CV (`.pptx`) and an A4 Word CV (`.docx`). They carry the Trask logo and colours. A CV for another company keeps the layout and changes only the logo and colours (see "CVs for another company"). The templates define **only the design, not the length**: every Word CV has two pages (see "Rules for creating a CV").
 - `companies/`: generated CVs and other results, one folder per job application (see "Output").
 
 In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a file in `templates/`.
@@ -42,7 +42,8 @@ In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a 
 - If you change the layout of one A4 template, make the same change in the other.
 - **Layout ("banner"). There is no page header, and everything is in the body:**
   - **Banner, page 1 only:** a text box named "Banner", across the full page width at the top, with a **dark navy background (`002233`)**. It holds the name and the position in **white**, and the white Trask logo on the right, vertically centred. There is no grade / band field and no photo.
-  - **Ribbon on every page:** a light blue text box on the left with the basic information, "At a glance" / "Přehled": years in IT, industries, availability, key skills, certifications, languages with levels, and education.
+  - **Ribbon on every page:** a light blue text box on the left with the basic information, "At a glance" / "Přehled": years in IT, industries, availability, key skills, technical skills, certifications and languages with levels. Education is in the body (see below).
+    - **Every CV has both "Key skills" / "Klíčové dovednosti" and "Technical skills" / "Technické dovednosti"** (the user's rule). Take the technical skills from the master's "Technical Skills", choose them for the posting, and keep each bullet to one short line.
     - On page 1 it is named "Ribbon p1" and starts under the banner.
     - Every further page has its own full-height copy, named "Ribbon p2", "Ribbon p3" and so on.
     - Text boxes don't flow, so the ribbon text must fit on one page.
@@ -61,10 +62,10 @@ In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a 
   - **Dates appear only in the employer headlines**, never in project blocks. Order the employers newest first.
   - The template has two employers with three project blocks. Copy or remove employer headlines and project blocks as needed.
 - In the banner, write the name **without academic titles** ("Martin Fischer", not "Ing. Martin Fischer, Ph.D."). The degrees belong only in the education section.
-- An A4 CV from this template fits on **one page** by default. Keep the summary within 60 words, use about three project blocks with 2–3 short bullets each, and keep "Previous employment" to one line per job. If the content doesn't fit, cut older or less relevant items rather than shrinking fonts or margins.
-- If the user asks for **two pages**, the body text continues on page 2, which has no banner but its own ribbon copy (set by `tools/cv_pages.py`). Then:
-  - Use more project blocks, up to about seven, with 2–4 bullets each.
-  - Move education from the ribbon to an "Education" / "Vzdělání" section at the end of the body, in the "Previous employment" line format.
+- An A4 CV **always has two pages**, although the blank template fills only one: the template defines only the design, not the length (the user's rule). The body text continues on page 2, which has no banner but its own ribbon copy (set by `tools/cv_pages.py`).
+  - Keep the summary within 60 words. Use up to about seven project blocks with 2–4 bullets each, and keep "Previous employment" to one line per job.
+  - Put education in an "Education" / "Vzdělání" section at the end of the body, in the "Previous employment" line format, not in the ribbon.
+  - If the content doesn't fit on two pages, cut older or less relevant items rather than shrinking fonts or margins. If page 2 stays mostly empty, add relevant items from the master.
   - An example is `companies/2026_it-delivery-manager_kosik/Košík - IT Delivery Manager - Martin Fischer.docx`.
 - To create a CV, copy the template and replace the placeholders, keeping its styles and layout.
   - Build new paragraphs by copying existing ones of the same kind. In a file that Word has saved, some runs have no explicit size or colour, because Word moved them to the document defaults. So set the font size and colour explicitly where a style matters, e.g. on the employer headline.
@@ -99,7 +100,7 @@ In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a 
 - Use only information from these files. Never invent experience, dates, numbers, certifications or contacts.
 - Take facts from `master_eng.docx`. Use a matching role CV for role-specific wording, emphasis and structure. If a role CV and the master disagree on a date, title or level, the master wins. Conflicts were resolved there by taking the value from the newest CV.
 - Include only experience that is **related to the target role and recent**. Shorten older or unrelated jobs to one line, or leave them out.
-- A Word CV must be **no longer than 2 pages** (A4). A CV on the A4 template is **one page**, or two pages if the user asks for it. A PPTX CV is one slide.
+- A Word CV always has **exactly 2 pages** (A4), every time; the templates define only the design, not the length. A PPTX CV is one slide.
 - If you are not sure which experience to use, **ask the user**: list the candidate items and propose a choice.
 - `dNation` (Java developer, Apr 2022–Sep 2025) appears only in the `programator 2025` role CVs. It overlaps the full-time CGI job, so it was deliberately left out of the master. Do not use it without asking.
 - **No copyright or confidentiality notice in a CV:** never write "Confidential" / "Důvěrné" or "© 2026 … All rights reserved." / "© 2026 … Všechna práva vyhrazena." anywhere in a CV, including the footer.
@@ -108,7 +109,7 @@ In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a 
 - **Highlight the client-facing lines** at employers that provide IT services to other companies (Trask, CGI): the master's "Client facing manager responsible for client satisfaction …" (Trask, senior project manager) and "Key client-facing accountant …" (CGI, delivery manager). Put each as the first bullet of its project, with the lead phrase in bold (e.g. "**Client-facing manažer:** spokojenost klienta a sběr zpětné vazby pro zlepšení").
 - **Never use the MALÍČKOV s.r.o. experience** (freelance project lead and software architect, Feb 2018 – Mar 2019) in a CV, not even as a line in "Previous employment". It stays in the master only as a record.
 - **Education:** always show the Bc., Ing. and Ph.D. degrees together as one entry, e.g. "University of West Bohemia | Bc., Ing., Ph.D., mathematics | 2006 – 2016". Never mention the red diploma (first-class degree).
-- **Always include the Manchester, Berlin and South Ural internships** (Manchester Metropolitan University, Technical University of Berlin, South Ural State University) in every CV, also in a one-page CV. The master has the South Ural one as a study internship, Sep – Dec 2011: write it as "South Ural State University | study internship | 2011" (Czech: "Jihouralská státní univerzita | studijní stáž | 2011"), without the city.
+- **Always include the Manchester, Berlin and South Ural internships** (Manchester Metropolitan University, Technical University of Berlin, South Ural State University) in every CV. The master has the South Ural one as a study internship, Sep – Dec 2011: write it as "South Ural State University | study internship | 2011" (Czech: "Jihouralská státní univerzita | studijní stáž | 2011"), without the city.
 - **Never write any locality** in a CV:
   - no "Location" / "Lokalita" field
   - no home address, city or country of residence
@@ -136,7 +137,9 @@ In this file, "role CV" means a Word CV in `CVs/` and "layout template" means a 
   - Every cover letter starts with the greeting "Vážená paní, vážený pane," on its own line, and the first paragraph starts with "Rád bych se zúčastnil výběrového řízení na pozici <position> ve společnosti <company>." (in an English letter the equivalent: "Dear Sir or Madam, I would like to take part in the selection process for the position of <position> at <company>.").
   - The first paragraph continues, verbatim: "Projektový management mám nejen zažitý z praxe, ale i podložený několika certifikacemi. Díky komunikačním dovednostem a silnému technologickému backgroundu umím komunikovat jak s byznysem, tak s technickými členy týmu." (English equivalent: "I have not only mastered project management in practice but also backed it with several certifications. Thanks to my communication skills and strong technology background, I can communicate with both the business and the technical members of the team.").
   - Write the rest of the body in **general form**: what Martin is used to doing ("Řídím end-to-end dodávky …", "Jsem zvyklý …", "Mám zkušenosti s …"), not a description of the individual positions, so don't name employers or roles. Name a role only when the user asks to highlight it.
-  - Keep the letter to **at most 1200 characters** including spaces, and use most of that room. Count the body paragraphs only (without the contact header, date, recipient, subject line, greeting, closing and signature). The opening and the verbatim sentences above count towards it, so the rest has room for only 3–4 short points: the ones the user asked to highlight, then the ones that match the posting best.
+  - **Mention the AI software development factory** in every cover letter: Martin took an active part in designing, building and running an AI-enabled software development factory (master: Trask), which can be used to speed up development or make it cheaper. E.g. "Mám také zkušenosti s vybudováním AI vývojové továrny, díky které lze vývoj softwaru zrychlit nebo zlevnit." (English: "I also have experience with building an AI software development factory that can speed up software development or make it cheaper."). It is one of the 3–4 points of the body.
+  - End the letter with the **list of certifications** from the master. In a letter for a project manager position, give it as the last paragraph before the closing ("S pozdravem"), in this sense: "Díky mnohaleté praxi i absolvovaným certifikacím (PMP, PRINCE2, CSM, CompTIA Security+) mám skvěle zvládnuté vedení projektů od A do Z a mohu být pro vaši firmu cenným přínosem." (English: "Thanks to many years of practice and the certifications I hold (PMP, PRINCE2, CSM, CompTIA Security+), I have mastered managing projects from A to Z and can be a valuable asset to your company."). Don't list the certifications again as bullets.
+  - Keep the letter to **at most 1400 characters** including spaces, and use most of that room. Count the body paragraphs only (without the contact header, date, recipient, subject line, greeting, closing and signature). The opening, the verbatim sentences above and the closing paragraph with the certifications count towards it, so the rest has room for only 3–4 short points: the ones the user asked to highlight, then the ones that match the posting best.
   - If the user has edited a cover letter in Word, don't rebuild or overwrite it; make requested changes in their version.
 - Save answers to application questions and any other text output as plain text `.txt` files (UTF-8), never as Markdown `.md`. Write them as plain text without Markdown syntax (no `#` headings, `**bold**` or `-` bullet lists).
 - Save new documents as new `.docx` or `.pptx` files. Never overwrite `master_eng.docx`, the role CVs, or the files in `templates/`.
